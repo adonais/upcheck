@@ -213,6 +213,7 @@ extern char *path_add_quotes(const char *path);
 extern wchar_t *init_win32_random(const wchar_t *prex);
 
 extern int find_user_local(void);
+extern bool downloader_faster(const char *ini, char **purl);
 extern errno_t wp_strncat(char *dst, const char *src, size_t number);
 extern errno_t wp_wcsncat(wchar_t *dst, const wchar_t *src, size_t number);
 

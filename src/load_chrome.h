@@ -19,7 +19,6 @@ typedef enum
 int  chrome_uncheck(const wchar_t *bin, const wchar_t *profd, mozscr srcid);
 int  chrome_check(const wchar_t *bin, const wchar_t *profd, const bool uncheck);
 int  chrome_install(const wchar_t *bin, const wchar_t *profd, mozscr srcid);
-bool chrome_faster(const char *ini, char **purl);
 
 #ifdef __cplusplus
 }

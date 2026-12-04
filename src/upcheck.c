@@ -1911,16 +1911,15 @@ wmain(int argc, wchar_t **argv)
                 {
                     file_info.re_bind = 1;
                 }
-            #ifndef EUAPI_LINK
-                if (!chrome_faster(file_info.ini, NULL))
+                if (!downloader_faster(file_info.ini, NULL))
                 {
                     *file_info.ini = '\0';
+                    *file_info.ini_uri = '\0';
                     *file_info.process = L'\0';
                     ret = UPCHECK_CURL_ERR;
-                    printf("chrome_faster error.\n");
+                    printf("downloader_faster error.\n");
                     break;
                 }
-            #endif
             }
             else if (ret > 0)
             {

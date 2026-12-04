@@ -51,7 +51,7 @@ init_process(const char *url, curl_write_callback write_data, void *userdata)
         res = euapi_curl_easy_perform(curl_handle);
         if (res != CURLE_OK)
         {
-            printf("euapi_curl_easy_perform() failed: %s\n", euapi_curl_easy_strerror(res));
+            printf("euapi_curl_easy_perform(%s) failed: %s\n", url, euapi_curl_easy_strerror(res));
         }
         euapi_curl_easy_cleanup(curl_handle);
     }
@@ -463,13 +463,11 @@ init_resolver(void)
         printf("file_info.ini_uri maybe null\n");
         return res;
     }
-#ifndef EUAPI_LINK
-    if (!chrome_faster(file_info.ini, &url))
+    if (!downloader_faster(file_info.ini, &url))
     {
-        printf("chrome_faster return false\n");
+        printf("downloader_faster return false\n");
         return res;
     }
-#endif
     if (file_info.moz == MOZ_FX)
     {
         if ((res = init_process(url, &write_data_callback, &xbuf)) != CURLE_OK)

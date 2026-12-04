@@ -119,7 +119,7 @@ integration_download(const wchar_t *bin, xml_buffer *pbuf)
         {
             break;
         }
-        if (!strncmp(url, "https://sourceforge.net", strlen("https://sourceforge.net")) && chrome_faster(ini, &url))
+        if (!strncmp(url, "https://sourceforge.net", 23) && downloader_faster(ini, &url))
         {
             printf("Downloadupchek [%s]\n", url);
         }
